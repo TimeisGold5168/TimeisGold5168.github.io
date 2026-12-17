@@ -1684,9 +1684,11 @@ project phases and the engineering details.">
           time of each model.</p>
         <h3 class="part"><span class="part-n">1</span>Execution layer:
           B-spline playback</h3>
-        <p class="part-sub">The model output becomes a smooth curve, so the
-          arm can move faster than the demos. Both models ran on the robot
-          with this layer.</p>
+        <p class="part-sub">The B-spline version starts from the trained
+          model and learns the same motions as smooth curves, so I can set
+          the speed. It changes how the arm moves, not what the model
+          decides: if the base model fails a task, the B-spline version
+          fails it too. Both models ran on the robot with this layer.</p>
         <div class="grid2" style="align-items:start">
           <div class="card" id="bsp">
             <h3>B-spline policy (BSP)</h3>
