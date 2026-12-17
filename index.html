@@ -1724,38 +1724,43 @@ project phases and the engineering details.">
         <h3 class="part"><span class="part-n">2</span>Robot comparison:
           Diffusion Policy vs SmolVLA</h3>
         <p class="part-sub">The B-spline versions of both models on the same
-          heap levels, at 1.2-1.5&times;. One attempt is one parcel.</p>
+          four heaps: the same day, the same layout, 1.5&times;, one run
+          each.</p>
         <table>
           <tr>
-            <th>Parcels sorted on the robot, 1.2-1.5&times;</th>
+            <th>Heap, 1.5&times;</th>
             <th>Diffusion-BSP</th>
             <th>SmolVLA-BSP</th>
           </tr>
           <tr>
-            <td>Easy heap (2 parcels)</td>
+            <td>Easy, 2 parcels</td>
             <td>2/2</td>
             <td>2/2</td>
           </tr>
           <tr>
-            <td>Medium heap (3-4 parcels)</td>
-            <td>20/30: 67 % (49-81)</td>
-            <td>10/11: 91 % (62-98)</td>
+            <td>Medium, 4 overlapping parcels</td>
+            <td>0/4</td>
+            <td>3/4</td>
           </tr>
           <tr>
-            <td>Hard heap (5 or 8 parcels)</td>
-            <td>11/13: 85 % (58-96)</td>
-            <td>7/13: 54 % (29-77)</td>
+            <td>Hard, 5 parcels</td>
+            <td>5/5 in 86 s (3 with no help)</td>
+            <td>4/5 in 219 s</td>
+          </tr>
+          <tr>
+            <td>Hard, 8 parcels</td>
+            <td>6/8</td>
+            <td>3/8</td>
           </tr>
           <tr>
             <td><b>All</b></td>
-            <td><b>33/45: 73 % (59-84)</b></td>
-            <td><b>19/26: 73 % (54-86)</b></td>
+            <td><b>13/19</b></td>
+            <td><b>12/19</b></td>
           </tr>
         </table>
-        <p class="note">95 % Wilson interval in brackets. The intervals
-          overlap at every level, so these runs do not rank the two models.
-          In one 5-parcel heap at 1.5&times;, Diffusion-BSP cleared 5/5 in
-          86 s (3 with no help), and SmolVLA-BSP 4/5 in 219 s.</p>
+        <p class="note">Parcels sorted / parcels in the heap. Each model
+          wins on different heaps. One run for each heap does not rank the
+          two models.</p>
         <h3 class="part"><span class="part-n">3</span>Inference time: the
           time to plan the next motion</h3>
         <p class="part-sub">The next plan must arrive before the current
@@ -1774,10 +1779,10 @@ project phases and the engineering details.">
               gave no gain, and 5 steps saved only 25 ms.</p>
           </div>
         </div>
-        <p class="lesson"><b>Lesson:</b> both models sort about 3 of 4
-          parcels on the robot. Diffusion-BSP plans fastest (18 ms). The next
-          phases use SmolVLA, because only SmolVLA reads a text: this makes
-          skill texts possible (phase 05).</p>
+        <p class="lesson"><b>Lesson:</b> both models sort parcels on the
+          robot, and neither wins on every heap. Diffusion-BSP plans fastest
+          (18 ms). The next phases use SmolVLA, because only SmolVLA reads a
+          text: this makes skill texts possible (phase 05).</p>
       </div>
     </section>
 
